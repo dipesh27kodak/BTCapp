@@ -1,0 +1,62 @@
+<html>
+<head>
+<title>BTC price App</title>
+<style>
+* { font-size:40px; text-align:center; margin:auto; }
+body { background-color:plum; }
+.fc { border:groove; padding:2%; width:60%; border-radius:30px;  background-color:white; }
+
+</style>
+</head>
+<body>
+<br/>
+<h1> Live BTC price App</h1>
+<br/>
+<div class="fc">
+<form onsubmit="show()">
+<input type="radio" name="currency" id="usd" checked=true/> USD
+<input type="radio" name="currency" id="gbp" /> GBP
+<input type="radio" name="currency" id="eur" /> EUR
+<input type="radio" name="currency" id="inr" /> INR
+<br/>
+<br/>
+
+<input type="submit"/>
+</form>
+</div>
+<br/>
+<h2 id="msg"></h2>
+<br/>
+
+
+<script>
+function show()
+ {
+   event.preventDefault();
+  let usd=document.getElementById("usd");
+  let gbp=document.getElementById("gbp");
+  let eur=document.getElementById("eur");
+  let inr=document.getElementById("inr");
+
+  let msg = document.getElementById("msg");
+  let curr="";
+
+if (usd.checked) curr="usd";
+else if(gbp.checked) curr="gbp";
+else if(eur.checked) curr="eur";
+else  curr="inr";
+
+let url="https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies="+curr;
+
+  fetch(url)
+    .then(res => res.json())
+    .then(data => {
+      msg.innerHTML = data["bitcoin"][curr];
+    })
+    .catch(err => {
+      msg.innerHTML = "issue " + err;
+    });
+}
+</script>
+</body>
+</html>
